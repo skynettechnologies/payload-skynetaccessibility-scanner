@@ -19,6 +19,9 @@
 # production
 /build
 /dist
+/dev
+
+*.db
 
 # misc
 .DS_Store

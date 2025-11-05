@@ -1,29 +1,69 @@
+// 'use client'
+// import { useConfig } from '@payloadcms/ui'
+// import { useEffect, useState } from 'react'
+// import { useModal } from '@payloadcms/ui'
+// import React from 'react'
+// import { CustomPluginModal } from './CustomPluginModal.js' // If it's TypeScript
+
+// export const BeforeDashboardClient: React.FC = () => {
+//   const { openModal } = useModal()
+//   const modalId = 'aioa-plugin-modal'
+
+//   return (
+//     <div
+//       onClick={() => openModal(modalId)}
+//       style={{
+//         display: 'flex',
+//         alignItems: 'center',
+//         gap: '0.5rem',
+//         cursor: 'pointer',
+//         padding: '0.5rem 1rem',
+//         borderRadius: '6px',
+//         userSelect: 'none',
+//         color: 'var(--theme-elevation-800)', // adapts to light/dark
+//         fontSize: '0.9rem',
+//       }}
+//     >
+//       <span>SkynetAccessibility Scanner</span>
+//       <CustomPluginModal />
+//       <style jsx>{`
+//         @media (prefers-color-scheme: dark) {
+//           .aioa-icon {
+//             filter: invert(100%);
+//           }
+//         }
+//       `}</style>
+//     </div>
+//   )
+// }
+
 'use client'
-import { useConfig } from '@payloadcms/ui'
-import { useEffect, useState } from 'react'
 
-export const BeforeDashboardClient = () => {
-  const { config } = useConfig()
+import React from 'react'
+import { useModal } from '@payloadcms/ui'
+import { CustomPluginModal } from './CustomPluginModal.js'
 
-  const [message, setMessage] = useState('')
-
-  useEffect(() => {
-    const fetchMessage = async () => {
-      const response = await fetch(`${config.serverURL}${config.routes.api}/my-plugin-endpoint`)
-      const result = await response.json()
-      setMessage(result.message)
-    }
-
-    void fetchMessage()
-  }, [config.serverURL, config.routes.api])
+export const BeforeDashboardClient: React.FC = () => {
+  const { openModal } = useModal()
+  const modalSlug = 'aioa-plugin-modal'
 
   return (
-    <div>
-      <h1>Added by the plugin: Before Dashboard Client</h1>
-      <div>
-        Message from the endpoint:
-        <div>{message || 'Loading...'}</div>
-      </div>
+    <div
+      onClick={() => openModal(modalSlug)}
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: '0.5rem',
+        cursor: 'pointer',
+        padding: '0.5rem 1rem',
+        borderRadius: '6px',
+        userSelect: 'none',
+        color: 'var(--theme-elevation-800)',
+        fontSize: '0.9rem',
+      }}
+    >
+      <span>SkynetAccessibility Scanner</span>
+      <CustomPluginModal />
     </div>
   )
 }

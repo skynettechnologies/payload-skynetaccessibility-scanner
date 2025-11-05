@@ -1,218 +1,154 @@
-# Payload Plugin Template
+# SkynetAccessibility Scanner: Payload Plugin
 
-A template repo to create a [Payload CMS](https://payloadcms.com) plugin.
+## Overview
 
-Payload is built with a robust infrastructure intended to support Plugins with ease. This provides a simple, modular, and reusable way for developers to extend the core capabilities of Payload.
+The **SkynetAccessibility Scanner Application** is a powerful **Accessibility Testing Tool** and **Accessibility Scanning Software** that enables organizations, businesses, government entities, and individuals to proactively scan, monitor, and remediate accessibility compliance issues. It functions as both an **Accessibility Checker** and **Accessibility Compliance Testing Software**, ensuring websites and applications meet global and regional accessibility standards.  
 
-To build your own Payload plugin, all you need is:
+It supports compliance with **WCAG 2.0, 2.1, 2.2, ADA, Section 508, European EN 301 549, UK Equality Act, Australian DDA, Canada ACA, and European countries accessibility standards (such as Germany BITV 2.0, France RGAA, Spain UNE 139803, and Italy Stanca Act)**. With user-friendly issue highlighting and remediation recommendations, even non-technical users can resolve accessibility challenges effectively.
 
-- An understanding of the basic Payload concepts
-- And some JavaScript/Typescript experience
+This tool is designed for:
 
-## Background
+- Businesses of all sizes  
+- Enterprises  
+- Government entities  
+- Website owners  
+- E-commerce platforms  
+- Development and maintenance agencies  
 
-Here is a short recap on how to integrate plugins with Payload, to learn more visit the [plugin overview page](https://payloadcms.com/docs/plugins/overview).
+[**Start your 10-Day Free Trial today!**](https://skynetaccessibilityscan.com/trial-subscription)
 
-### How to install a plugin
+## Why SkynetAccessibility Scanner?
 
-To install any plugin, simply add it to your payload.config() in the Plugin array.
+In today’s digital world, **Accessibility Testing** isn’t a one-time task. Evolving standards and regulations require continuous monitoring and compliance. This solution empowers organizations to **detect, track, and remediate accessibility violations** across websites, web applications, and documents using advanced **Accessibility Scanning Software**.  
+
+With proactive monitoring, you can ensure that your digital properties remain inclusive and accessible, while minimizing compliance risks.
+
+## Key Features
+
+- **Accessibility Testing** – Automated scanning and issue detection with actionable guidance.  
+- **Accessibility Checker** – Highlights issues and suggests fixes for developers and content editors.  
+- **10-Days Free Trial** – Get started risk-free. Subscriptions auto-convert after trial, with pay-later flexibility.  
+- **Flexible Subscription** – Cancel anytime with no hidden fees.  
+- **Sitemap-Based Monitoring** – Automatically scans website pages based on sitemap.  
+- **Automated Comprehensive Website Scanning** – Detect WCAG, ADA, Section 508, EN 301 549, and other compliance violations within 24 hours of setup.  
+- **Scheduled Monitoring** – Automate scans weekly, monthly, or quarterly.  
+- **Auto-Generated Scan Reports** – Detailed reports with severity levels, recommendations, and compliance tracking.  
+- **Multi-Language Support** – Scanning and monitoring available in 40+ languages.  
+- **Integration with All in One Accessibility® Dashboard** – Centralized insights and controls.  
+- **Optional Add-Ons** – Enhance compliance with custom add-ons.  
+- **Accessibility Compliance Testing Software** - features for enterprise workflows and audit trails.  
+- **Accessibility Scanning Monitoring Application** - supports API-based integrations for automation and reporting.
+
+## Compliance Standards Supported
+
+- WCAG 2.0, 2.1, 2.2  
+- ADA  
+- Section 508  
+- EN 301 549 (EU)  
+- UK Equality Act  
+- Australian DDA  
+- Canada ACA
+
+### European Countries Accessibility Standards
+
+Our SkynetAccessibility Scanner Application aligns with European country-level accessibility requirements, including (but not limited to):
+
+- **Germany** — BITV 2.0 (Barrierefreie Informationstechnik-Verordnung)  
+- **France** — RGAA (Référentiel Général d’Amélioration de l’Accessibilité)  
+- **Spain** — UNE 139803 (Spanish accessibility technical standard)  
+- **Italy** — Stanca Act (Legislative Decree on Accessibility of ICT)  
+- **Netherlands** — Tijdelijke richtlijn / Nederland accessibility requirements (aligns with EN 301 549)  
+- **Sweden** — Swedish regulations aligned with EU accessibility directives  
+- **Poland, Belgium, Portugal, Ireland, Greece, Czechia** — national implementations that map to EN 301 549 / WCAG requirements
+
+## How It Works
+
+1. **Scan Your Website** – Run automated scans to detect accessibility issues with our Accessibility Testing Tool.  
+2. **Review Reports** – Access prioritized issue lists with remediation recommendations.  
+3. **Monitor & Maintain** – Keep your website accessible with ongoing monitoring using the Accessibility Scanning Monitoring Application.  
+
+## Getting Started
+
+1. Visit [SkynetAccessibility Scanner](https://www.skynettechnologies.com/accessibility-scanning-and-monitoring).  
+2. Request a demo or sign up for a free [trial](https://skynetaccessibilityscan.com/trial-subscription).  
+3. Configure domains and scan settings.  
+4. Start monitoring accessibility compliance and download reports.
+
+## Who Can Benefit?
+
+- Website Owners & Businesses  
+- Developers & Web Agencies  
+- Digital Marketing & SEO Professionals  
+- Government & Public Sector Organizations  
+- Legal & Compliance Teams  
+- Advocacy & Accessibility-Focused Organizations  
+- E-commerce & SaaS Platforms
+
+## Installation
+
+```sh
+npm install payload-skynetaccessibility-scanner
+```
+
+## Setup & Usage
+
+Add it as a plugin in `payload.config.ts` (or .js):
 
 ```ts
-import myPlugin from 'my-plugin'
+import { payloadSkynetaccessibilityScanner } from 'payload-skynetaccessibility-scanner'
 
-export const config = buildConfig({
-  plugins: [
-    // You can pass options to the plugin
-    myPlugin({
-      enabled: true,
-    }),
-  ],
+export default defineConfig({
+  //...
+  plugins: [payloadSkynetaccessibilityScanner({})],
 })
 ```
 
-### Initialization
+## CORS Policy Configuration
 
-The initialization process goes in the following order:
+To avoid CORS policy issues, ensure the following URLs are allowed in your website. These URLs should be added to your CORS configuration or trusted domains list.
 
-1. Incoming config is validated
-2. **Plugins execute**
-3. Default options are integrated
-4. Sanitization cleans and validates data
-5. Final config gets initialized
+| **Domain**                            | **Description**                                    | **Usage**                        |
+|---------------------------------------|----------------------------------------------------|----------------------------------|
+| `https://skynetaccessibilityscan.com` | Skynet Accessibility Scan (Global Domain)          | API access and resources         |
 
-## Building the Plugin
+## Instructions
 
-When you build a plugin, you are purely building a feature for your project and then abstracting it outside of the project.
+1. Update your server's CORS configuration to include these URLs.
+2. Ensure wildcard subdomains (`*`) are supported where necessary.
+3. Verify the application functionality by testing requests to these domains.
+4. If issues persist, consult the documentation for CORS configuration guidance.
 
-### Template Files
+## Screenshots
 
-In the Payload [plugin template](https://github.com/payloadcms/payload/tree/main/templates/plugin), you will see a common file structure that is used across all plugins:
+![SkynetAccessibility_Scanner_Image_1](https://www.skynettechnologies.com/sites/default/files/SkynetAccessibilityScanner/SkynetAccessibility_Scanner_Image_1.jpg)  
+![SkynetAccessibility_Scanner_Image_2](https://www.skynettechnologies.com/sites/default/files/SkynetAccessibilityScanner/SkynetAccessibility_Scanner_Image_2.jpg)
+![SkynetAccessibility_Scanner_Image_3](https://www.skynettechnologies.com/sites/default/files/SkynetAccessibilityScanner/SkynetAccessibility_Scanner_Image_3.jpg)
 
-1. root folder
-2. /src folder
-3. /dev folder
+## Video
 
-#### Root
+[![SkynetAccessibility Scanner](https://img.youtube.com/vi/xhLKR0FuKJc/0.jpg)](https://www.youtube.com/watch?v=xhLKR0FuKJc)
 
-In the root folder, you will see various files that relate to the configuration of the plugin. We set up our environment in a similar manner in Payload core and across other projects, so hopefully these will look familiar:
+## Submit a Support Request
 
-- **README**.md\* - This contains instructions on how to use the template. When you are ready, update this to contain instructions on how to use your Plugin.
-- **package**.json\* - Contains necessary scripts and dependencies. Overwrite the metadata in this file to describe your Plugin.
-- .**eslint**.config.js - Eslint configuration for reporting on problematic patterns.
-- .**gitignore** - List specific untracked files to omit from Git.
-- .**prettierrc**.json - Configuration for Prettier code formatting.
-- **tsconfig**.json - Configures the compiler options for TypeScript
-- .**swcrc** - Configuration for SWC, a fast compiler that transpiles and bundles TypeScript.
-- **vitest**.config.js - Config file for Vitest, defining how tests are run and how modules are resolved
+Please visit our **[support page](https://www.skynettechnologies.com/report-accessibility-problem)** and fill out the form. Our team will get back to you as soon as possible.
 
-**IMPORTANT\***: You will need to modify these files.
+## Send Us an Email
 
-#### Dev
+Alternatively, you can send an email to our support team:  
+**[hello@skynettechnologies.com](mailto:hello@skynettechnologies.com)**
 
-In the dev folder, you’ll find a basic payload project, created with `npx create-payload-app` and the blank template.
+## Accessibility Partnership Opportunities
 
-**IMPORTANT**: Make a copy of the `.env.example` file and rename it to `.env`. Update the `DATABASE_URI` to match the database you are using and your plugin name. Update `PAYLOAD_SECRET` to a unique string.
-**You will not be able to run `pnpm/yarn dev` until you have created this `.env` file.**
+### **[Accessibility Agency Partnership](https://www.skynettechnologies.com/agency-partners)**
 
-`myPlugin` has already been added to the `payload.config()` file in this project.
+Partner with us as an agency to provide comprehensive accessibility solutions to your existing clients. Get access to exclusive resources, training, and support to help you implement and manage accessibility features effectively.
 
-```ts
-plugins: [
-  myPlugin({
-    collections: {
-      posts: true,
-    },
-  }),
-]
-```
+### **[Accessibility Affiliate Partnership](https://www.skynettechnologies.com/affiliate-partner)**
 
-Later when you rename the plugin or add additional options, **make sure to update it here**.
+Join our affiliate program and earn hefty commissions by promoting SkynetAccessibility Scanner. Share our accessibility solution within your network and help businesses improve their website accessibility while generating additional revenue.
 
-You may wish to add collections or expand the test project depending on the purpose of your plugin. Just make sure to keep this dev environment as simplified as possible - users should be able to install your plugin without additional configuration required.
+For more details, please visit **[Accessibility Partnership Opportunities Page](https://www.skynettechnologies.com/partner-program)**.
 
-When you’re ready to start development, initiate the project with `pnpm/npm/yarn dev` and pull up [http://localhost:3000](http://localhost:3000) in your browser.
+## Credits
 
-#### Src
-
-Now that we have our environment setup and we have a dev project ready to - it’s time to build the plugin!
-
-**index.ts**
-
-The essence of a Payload plugin is simply to extend the payload config - and that is exactly what we are doing in this file.
-
-```ts
-export const myPlugin =
-  (pluginOptions: MyPluginConfig) =>
-  (config: Config): Config => {
-    // do cool stuff with the config here
-
-    return config
-  }
-```
-
-First, we receive the existing payload config along with any plugin options.
-
-From here, you can extend the config as you wish.
-
-Finally, you return the config and that is it!
-
-##### Spread Syntax
-
-Spread syntax (or the spread operator) is a feature in JavaScript that uses the dot notation **(...)** to spread elements from arrays, strings, or objects into various contexts.
-
-We are going to use spread syntax to allow us to add data to existing arrays without losing the existing data. It is crucial to spread the existing data correctly – else this can cause adverse behavior and conflicts with Payload config and other plugins.
-
-Let’s say you want to build a plugin that adds a new collection:
-
-```ts
-config.collections = [
-  ...(config.collections || []),
-  // Add additional collections here
-]
-```
-
-First we spread the `config.collections` to ensure that we don’t lose the existing collections, then you can add any additional collections just as you would in a regular payload config.
-
-This same logic is applied to other properties like admin, hooks, globals:
-
-```ts
-config.globals = [
-  ...(config.globals || []),
-  // Add additional globals here
-]
-
-config.hooks = {
-  ...(incomingConfig.hooks || {}),
-  // Add additional hooks here
-}
-```
-
-Some properties will be slightly different to extend, for instance the onInit property:
-
-```ts
-import { onInitExtension } from './onInitExtension' // example file
-
-config.onInit = async (payload) => {
-  if (incomingConfig.onInit) await incomingConfig.onInit(payload)
-  // Add additional onInit code by defining an onInitExtension function
-  onInitExtension(pluginOptions, payload)
-}
-```
-
-If you wish to add to the onInit, you must include the **async/await**. We don’t use spread syntax in this case, instead you must await the existing `onInit` before running additional functionality.
-
-In the template, we have stubbed out some addition `onInit` actions that seeds in a document to the `plugin-collection`, you can use this as a base point to add more actions - and if not needed, feel free to delete it.
-
-##### Types.ts
-
-If your plugin has options, you should define and provide types for these options.
-
-```ts
-export type MyPluginConfig = {
-  /**
-   * List of collections to add a custom field
-   */
-  collections?: Partial<Record<CollectionSlug, true>>
-  /**
-   * Disable the plugin
-   */
-  disabled?: boolean
-}
-```
-
-If possible, include JSDoc comments to describe the options and their types. This allows a developer to see details about the options in their editor.
-
-##### Testing
-
-Having a test suite for your plugin is essential to ensure quality and stability. **Vitest** is a fast, modern testing framework that works seamlessly with Vite and supports TypeScript out of the box.
-
-Vitest organizes tests into test suites and cases, similar to other testing frameworks. We recommend creating individual tests based on the expected behavior of your plugin from start to finish.
-
-Writing tests with Vitest is very straightforward, and you can learn more about how it works in the [Vitest documentation.](https://vitest.dev/)
-
-For this template, we stubbed out `int.spec.ts` in the `dev` folder where you can write your tests.
-
-```ts
-describe('Plugin tests', () => {
-  // Create tests to ensure expected behavior from the plugin
-  it('some condition that must be met', () => {
-   // Write your test logic here
-   expect(...)
-  })
-})
-```
-
-## Best practices
-
-With this tutorial and the plugin template, you should have everything you need to start building your own plugin.
-In addition to the setup, here are other best practices aim we follow:
-
-- **Providing an enable / disable option:** For a better user experience, provide a way to disable the plugin without uninstalling it. This is especially important if your plugin adds additional webpack aliases, this will allow you to still let the webpack run to prevent errors.
-- **Include tests in your GitHub CI workflow**: If you’ve configured tests for your package, integrate them into your workflow to run the tests each time you commit to the plugin repository. Learn more about [how to configure tests into your GitHub CI workflow.](https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-nodejs)
-- **Publish your finished plugin to NPM**: The best way to share and allow others to use your plugin once it is complete is to publish an NPM package. This process is straightforward and well documented, find out more [creating and publishing a NPM package here.](https://docs.npmjs.com/creating-and-publishing-scoped-public-packages/).
-- **Add payload-plugin topic tag**: Apply the tag **payload-plugin **to your GitHub repository. This will boost the visibility of your plugin and ensure it gets listed with [existing payload plugins](https://github.com/topics/payload-plugin).
-- **Use [Semantic Versioning](https://semver.org/) (SemVar)** - With the SemVar system you release version numbers that reflect the nature of changes (major, minor, patch). Ensure all major versions reference their Payload compatibility.
-
-# Questions
-
-Please contact [Payload](mailto:dev@payloadcms.com) with any questions about using this plugin template.
+This **Accessibility Scanning Monitoring Application** is developed and maintained by **[Skynet Technologies USA LLC](https://www.skynettechnologies.com)**

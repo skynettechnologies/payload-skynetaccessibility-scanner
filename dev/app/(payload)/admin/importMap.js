@@ -1,9 +1,5 @@
-import { BeforeDashboardClient as BeforeDashboardClient_fc6e7dd366b9e2c8ce77d31252122343 } from 'payload-skynetaccessibility-scanner/client'
-import { BeforeDashboardServer as BeforeDashboardServer_c4406fcca100b2553312c5a3d7520a3f } from 'payload-skynetaccessibility-scanner/rsc'
+import { BeforeDashboardClient as BeforeDashboardClient_bccf36c117fe8da79dce4d83ad41287f } from 'payload-skynetaccessibility-scanner/client'
 
 export const importMap = {
-  'payload-skynetaccessibility-scanner/client#BeforeDashboardClient':
-    BeforeDashboardClient_fc6e7dd366b9e2c8ce77d31252122343,
-  'payload-skynetaccessibility-scanner/rsc#BeforeDashboardServer':
-    BeforeDashboardServer_c4406fcca100b2553312c5a3d7520a3f,
+  "payload-skynetaccessibility-scanner/client#BeforeDashboardClient": BeforeDashboardClient_bccf36c117fe8da79dce4d83ad41287f
 }
